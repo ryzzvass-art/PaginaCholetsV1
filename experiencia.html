@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencias • JACHA TOURS</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <div class="logo">JACHA TOURS</div>
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="circuito.html">Circuito</a>
+                <a href="experiencia.html" class="active">Experiencias</a>
+                <a href="reservas.html">Reservas</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="experience-main-hero">
+        <div class="experience-main-hero-content">
+            <p class="label">Experiencia Jacha Tours</p>
+            <h1>Descubre la arquitectura andina moderna</h1>
+            <p class="page-hero-text">
+                Una inmersión digital inspirada en los cholets más icónicos de El Alto.
+            </p>
+            <a href="#niveles" class="btn-primary">Explorar</a>
+        </div>
+    </header>
+
+    <section id="niveles" class="experience-levels reveal">
+        <h2 class="section-title">Niveles de experiencia y tickets</h2>
+        <p class="section-description">Elige la categoría que se adapta a tu recorrido.</p>
+
+        <div class="tier-grid">
+            <article class="tier-card">
+                <span class="tier-label">Blue / Silver</span>
+                <h3>Experiencia general</h3>
+                <p>Visita de fachadas y exteriores con audioguía informativa.</p>
+                <ul>
+                    <li>Acceso a exteriores</li>
+                    <li>Historia y simbolismo</li>
+                    <li>Galería digital básica</li>
+                </ul>
+                <div class="tier-actions">
+                    <button class="btn-outline tier-detail-btn" data-plan="blue">Ver detalles</button>
+                    <a href="reservas.html" class="btn-outline">Reservar</a>
+                </div>
+            </article>
+
+            <article class="tier-card featured-card">
+                <span class="badge">Más elegido</span>
+                <span class="tier-label">Gold</span>
+                <h3>Experiencia inmersiva</h3>
+                <p>Acceso a salones exclusivos y realidad aumentada guiada.</p>
+                <ul>
+                    <li>Salón principal + escenario</li>
+                    <li>Contenido AR interactivo</li>
+                    <li>Galería fotográfica premium</li>
+                </ul>
+                <div class="tier-actions">
+                    <button class="btn-outline tier-detail-btn" data-plan="gold">Ver detalles</button>
+                    <a href="reservas.html" class="btn-primary">Reservar</a>
+                </div>
+            </article>
+
+            <article class="tier-card">
+                <span class="tier-label">Platinum</span>
+                <h3>Acceso total VIP</h3>
+                <p>Penthouses, encuentro con propietarios y servicios personalizados.</p>
+                <ul>
+                    <li>Tour completo + backstage</li>
+                    <li>Atención VIP personalizada</li>
+                    <li>Contenido exclusivo 360°</li>
+                </ul>
+                <div class="tier-actions">
+                    <button class="btn-outline tier-detail-btn" data-plan="platinum">Ver detalles</button>
+                    <a href="reservas.html" class="btn-outline">Reservar</a>
+                </div>
+            </article>
+        </div>
+
+        <div class="tier-detail" id="tier-detail">
+            <div class="tier-detail-image" id="tier-detail-image">
+                <button class="tier-image-btn" id="tier-prev" aria-label="Imagen anterior">‹</button>
+                <button class="tier-image-btn" id="tier-next" aria-label="Imagen siguiente">›</button>
+            </div>
+            <div class="tier-detail-content">
+                <p class="tier-detail-label" id="tier-detail-label">Gold</p>
+                <h3 id="tier-detail-title">Experiencia inmersiva</h3>
+                <p id="tier-detail-text">
+                    Acceso a salones exclusivos, contenidos de realidad aumentada y espacios premium.
+                </p>
+                <ul id="tier-detail-list"></ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="interactive-media reveal">
+        <h2 class="section-title">Exploración interactiva</h2>
+        <p class="section-description">Selecciona una zona y explora su contenido visual.</p>
+
+        <div class="media-switcher">
+            <div class="media-buttons">
+                <button class="media-btn active" data-zone="fachada">Fachada</button>
+                <button class="media-btn" data-zone="salon">Salón</button>
+                <button class="media-btn" data-zone="escenario">Escenario</button>
+                <button class="media-btn" data-zone="cocina">Cocina</button>
+                <button class="media-btn" data-zone="garzonier">Garzonier</button>
+            </div>
+            <div class="media-frame" id="media-frame" aria-live="polite">
+                <div class="media-frame-controls">
+                    <button class="media-nav" id="media-prev" aria-label="Anterior">‹</button>
+                    <button class="media-nav" id="media-next" aria-label="Siguiente">›</button>
+                </div>
+            </div>
+        </div>
+        <div class="media-detail" id="media-detail">
+            <h3 id="media-title">Fachada</h3>
+            <p id="media-text"></p>
+            <ul id="media-list"></ul>
+        </div>
+    </section>
+
+    <section class="experience-carousel reveal" id="galeria">
+        <h2 class="section-title">Galería en movimiento</h2>
+        <p class="section-description">Un recorrido visual con todas las zonas del cholet.</p>
+        <div class="carousel">
+            <button class="carousel-btn" id="carousel-prev" aria-label="Anterior">‹</button>
+            <div class="carousel-frame">
+                <img class="carousel-image" id="carousel-image" src="img/galeria/exteriores/exterior01.jpg" alt="Galería cholet">
+            </div>
+            <button class="carousel-btn" id="carousel-next" aria-label="Siguiente">›</button>
+        </div>
+        <div class="carousel-thumbs" id="carousel-thumbs"></div>
+    </section>
+
+    <section class="experience-cta reveal">
+        <h2 class="section-title">¿Listo para vivirlo?</h2>
+        <p class="section-description">Reserva tu experiencia y descubre El Alto desde otra perspectiva.</p>
+        <div style="text-align:center;">
+            <a href="reservas.html" class="btn-primary">Ir a reservas</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 JACHA TOURS</p>
+    </footer>
+
+    <script>
+        const buttons = document.querySelectorAll('.media-btn');
+        const frame = document.getElementById('media-frame');
+        const mediaTitle = document.getElementById('media-title');
+        const mediaText = document.getElementById('media-text');
+        const mediaList = document.getElementById('media-list');
+        const mediaPrev = document.getElementById('media-prev');
+        const mediaNext = document.getElementById('media-next');
+        const zoneData = {
+            fachada: {
+                title: 'Fachada',
+                text: 'La primera impresión del cholet: colores intensos, geometría neoandina y símbolos culturales que anuncian el nivel del evento.',
+                items: ['Arquitectura icónica', 'Detalles en dorado', 'Identidad cultural visible'],
+                images: [
+                    'img/galeria/exteriores/exterior01.jpg',
+                    'img/galeria/exteriores/exterior02.jpg',
+                    'img/galeria/exteriores/exterior03.jpg',
+                    'img/galeria/exteriores/exterior04.jpg',
+                    'img/galeria/exteriores/exterior05.jpg'
+                ]
+            },
+            salon: {
+                title: 'Salón principal',
+                text: 'Espacio central para celebraciones con iluminación escénica, decoración vibrante y capacidad adaptable a diferentes eventos.',
+                items: ['Iluminación teatral', 'Decoración neoandina', 'Capacidad flexible'],
+                images: [
+                    'img/galeria/ambiente/ambiente01.jpg',
+                    'img/galeria/ambiente/ambiente02.jpg'
+                ]
+            },
+            escenario: {
+                title: 'Escenario',
+                text: 'Zona diseñada para shows, discursos y presentaciones, con vista panorámica del salón.',
+                items: ['Visibilidad completa', 'Soporte audiovisual', 'Ideal para shows'],
+                images: [
+                    'img/galeria/esenario/esenario01.jpg',
+                    'img/galeria/esenario/esenario02.jpg',
+                    'img/galeria/esenario/esenario03.jpg'
+                ]
+            },
+            cocina: {
+                title: 'Cocina',
+                text: 'Área profesional para banquetes, con logística eficiente y preparación simultánea para eventos grandes.',
+                items: ['Equipamiento industrial', 'Flujo de trabajo óptimo', 'Atención a eventos masivos'],
+                images: [
+                    'img/galeria/cocina/cocina01.jpg',
+                    'img/galeria/cocina/cocina02.jpg',
+                    'img/galeria/cocina/cocina03.jpg',
+                    'img/galeria/cocina/cocina04.jpg',
+                    'img/galeria/cocina/cocina05.jpg'
+                ]
+            },
+            garzonier: {
+                title: 'Garzonier',
+                text: 'Ambiente privado para anfitriones e invitados especiales, con vistas a la fiesta y comodidad total.',
+                items: ['Privacidad', 'Confort premium', 'Vista directa al salón'],
+                images: [
+                    'img/galeria/garzonier/garzonier01.jpg'
+                ]
+            }
+        };
+
+        let currentZone = 'fachada';
+        let currentZoneIndex = 0;
+        let zoneInterval = null;
+
+        const setImage = (src) => {
+            frame.style.backgroundImage = `linear-gradient(140deg, rgba(10,10,10,0.65), rgba(10,10,10,0.2)), url('${src}')`;
+        };
+
+        const renderZone = () => {
+            const zone = zoneData[currentZone];
+            mediaTitle.textContent = zone.title;
+            mediaText.textContent = zone.text;
+            mediaList.innerHTML = '';
+            zone.items.forEach((item) => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                mediaList.appendChild(li);
+            });
+            setImage(zone.images[currentZoneIndex]);
+        };
+
+        const startZoneCarousel = () => {
+            if (zoneInterval) clearInterval(zoneInterval);
+            zoneInterval = setInterval(() => {
+                const images = zoneData[currentZone].images;
+                currentZoneIndex = (currentZoneIndex + 1) % images.length;
+                setImage(images[currentZoneIndex]);
+            }, 4200);
+        };
+
+        buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                buttons.forEach((item) => item.classList.remove('active'));
+                btn.classList.add('active');
+                currentZone = btn.dataset.zone;
+                currentZoneIndex = 0;
+                renderZone();
+                startZoneCarousel();
+            });
+        });
+
+        mediaPrev.addEventListener('click', () => {
+            const images = zoneData[currentZone].images;
+            currentZoneIndex = (currentZoneIndex - 1 + images.length) % images.length;
+            setImage(images[currentZoneIndex]);
+        });
+
+        mediaNext.addEventListener('click', () => {
+            const images = zoneData[currentZone].images;
+            currentZoneIndex = (currentZoneIndex + 1) % images.length;
+            setImage(images[currentZoneIndex]);
+        });
+
+        renderZone();
+        startZoneCarousel();
+
+        const tierButtons = document.querySelectorAll('.tier-detail-btn');
+        const tierImage = document.getElementById('tier-detail-image');
+        const tierLabel = document.getElementById('tier-detail-label');
+        const tierTitle = document.getElementById('tier-detail-title');
+        const tierText = document.getElementById('tier-detail-text');
+        const tierList = document.getElementById('tier-detail-list');
+        const tierPrev = document.getElementById('tier-prev');
+        const tierNext = document.getElementById('tier-next');
+
+        const planData = {
+            blue: {
+                label: 'Blue / Silver',
+                title: 'Experiencia general',
+                text: 'Recorrido exterior con audioguía y contexto arquitectónico esencial.',
+                items: ['Acceso a fachadas', 'Historia y simbolismo', 'Galería digital básica'],
+                images: [
+                    'img/galeria/exteriores/exterior01.jpg',
+                    'img/galeria/exteriores/exterior02.jpg',
+                    'img/galeria/exteriores/exterior03.jpg'
+                ]
+            },
+            gold: {
+                label: 'Gold',
+                title: 'Experiencia inmersiva',
+                text: 'Acceso a salones exclusivos, contenido interactivo y galería premium.',
+                items: ['Salón principal + escenario', 'Contenido AR interactivo', 'Galería fotográfica premium'],
+                images: [
+                    'img/galeria/ambiente/ambiente01.jpg',
+                    'img/galeria/esenario/esenario02.jpg',
+                    'img/galeria/cocina/cocina04.jpg'
+                ]
+            },
+            platinum: {
+                label: 'Platinum',
+                title: 'Acceso total VIP',
+                text: 'Experiencia completa con backstage, garzonier y contenido exclusivo 360°.',
+                items: ['Tour completo + backstage', 'Atención VIP personalizada', 'Contenido exclusivo 360°'],
+                images: [
+                    'img/galeria/garzonier/garzonier01.jpg',
+                    'img/galeria/ambiente/ambiente02.jpg',
+                    'img/galeria/exteriores/exterior05.jpg'
+                ]
+            }
+        };
+
+        let currentPlan = 'gold';
+        let currentPlanIndex = 0;
+
+        const renderPlan = () => {
+            const plan = planData[currentPlan];
+            tierLabel.textContent = plan.label;
+            tierTitle.textContent = plan.title;
+            tierText.textContent = plan.text;
+            tierList.innerHTML = '';
+            plan.items.forEach((item) => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                tierList.appendChild(li);
+            });
+            tierImage.style.backgroundImage = `url('${plan.images[currentPlanIndex]}')`;
+        };
+
+        tierButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                currentPlan = button.dataset.plan;
+                currentPlanIndex = 0;
+                renderPlan();
+                document.getElementById('tier-detail').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+
+        tierPrev.addEventListener('click', () => {
+            const images = planData[currentPlan].images;
+            currentPlanIndex = (currentPlanIndex - 1 + images.length) % images.length;
+            renderPlan();
+        });
+
+        tierNext.addEventListener('click', () => {
+            const images = planData[currentPlan].images;
+            currentPlanIndex = (currentPlanIndex + 1) % images.length;
+            renderPlan();
+        });
+
+        renderPlan();
+
+        const carouselImages = [
+            'img/galeria/ambiente/ambiente01.jpg',
+            'img/galeria/ambiente/ambiente02.jpg',
+            'img/galeria/cocina/cocina01.jpg',
+            'img/galeria/cocina/cocina02.jpg',
+            'img/galeria/cocina/cocina03.jpg',
+            'img/galeria/cocina/cocina04.jpg',
+            'img/galeria/cocina/cocina05.jpg',
+            'img/galeria/esenario/esenario01.jpg',
+            'img/galeria/esenario/esenario02.jpg',
+            'img/galeria/esenario/esenario03.jpg',
+            'img/galeria/exteriores/exterior01.jpg',
+            'img/galeria/exteriores/exterior02.jpg',
+            'img/galeria/exteriores/exterior03.jpg',
+            'img/galeria/exteriores/exterior04.jpg',
+            'img/galeria/exteriores/exterior05.jpg',
+            'img/galeria/garzonier/garzonier01.jpg'
+        ];
+
+        const carouselImage = document.getElementById('carousel-image');
+        const carouselThumbs = document.getElementById('carousel-thumbs');
+        const carouselPrev = document.getElementById('carousel-prev');
+        const carouselNext = document.getElementById('carousel-next');
+        let carouselIndex = 0;
+
+        const renderCarousel = () => {
+            carouselImage.src = carouselImages[carouselIndex];
+            carouselThumbs.querySelectorAll('.carousel-thumb').forEach((thumb, index) => {
+                thumb.classList.toggle('active', index === carouselIndex);
+            });
+        };
+
+        carouselImages.forEach((src, index) => {
+            const thumb = document.createElement('button');
+            thumb.type = 'button';
+            thumb.className = 'carousel-thumb';
+            thumb.style.backgroundImage = `url('${src}')`;
+            thumb.addEventListener('click', () => {
+                carouselIndex = index;
+                renderCarousel();
+            });
+            carouselThumbs.appendChild(thumb);
+        });
+
+        carouselPrev.addEventListener('click', () => {
+            carouselIndex = (carouselIndex - 1 + carouselImages.length) % carouselImages.length;
+            renderCarousel();
+        });
+
+        carouselNext.addEventListener('click', () => {
+            carouselIndex = (carouselIndex + 1) % carouselImages.length;
+            renderCarousel();
+        });
+
+        renderCarousel();
+
+        setInterval(() => {
+            carouselIndex = (carouselIndex + 1) % carouselImages.length;
+            renderCarousel();
+        }, 4500);
+
+        const revealItems = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.2 }
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+    </script>
+
+</body>
+</html>

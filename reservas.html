@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas • JACHA TOURS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #080709;
+            --surface: #161419;
+            --text: #e8e4dc;
+            --text-muted: rgba(232,228,220,0.55);
+            --gold-border: rgba(212,175,55,0.35);
+        }
+
+        body { background: var(--black); color: var(--text); font-family: 'Montserrat', sans-serif; margin: 0; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 0 5vw; height: 80px; display: flex; align-items: center;
+            background: rgba(8, 7, 9, 0.98); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .nav-inner { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--gold); letter-spacing: 0.15em; }
+        .nav-links { display: flex; gap: 35px; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.2em; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+        section { padding: 140px 5vw 80px; max-width: 1200px; margin: 0 auto; }
+        .display-serif { font-family: 'Cormorant Garamond', serif; }
+
+        .niveles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .nivel-card { background: var(--surface); border: 1px solid var(--gold-border); padding: 45px 30px; text-align: center; transition: 0.4s; }
+        .nivel-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+        .nivel-card span { color: var(--gold); font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; display: block; margin-bottom: 15px; }
+        .nivel-card h3 { color: var(--text); font-size: 1.8rem; margin-bottom: 10px; }
+        .nivel-card .price { color: var(--gold); font-size: 2.2rem; margin-bottom: 25px; }
+
+        /* PREVIEW DINÁMICO */
+        .preview-container { display: none; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--gold-border); margin-top: 50px; overflow: hidden; }
+        .preview-info { padding: 50px; border-left: 1px solid var(--gold-border); display: flex; flex-direction: column; justify-content: center; }
+        .preview-info h3 { color: var(--gold); font-size: 2.8rem; margin: 0 0 15px 0; font-weight: 300; }
+        .nivel-features { list-style: none; padding: 0; margin-bottom: 30px; }
+        .nivel-features li { color: var(--text); margin-bottom: 12px; font-size: 0.85rem; display: flex; gap: 12px; }
+        .nivel-features li::before { content: "—"; color: var(--gold); font-weight: 700; }
+
+        /* FORMULARIO DE CONFIRMACIÓN*/
+        .form-reserva { display: none; margin-top: 40px; border-top: 1px solid var(--gold-border); animation: fadeIn 0.8s ease; }
+        .form-reserva h4 { color: var(--gold); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.8rem; margin-bottom: 25px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .input-jacha { background: transparent; border: none; border-bottom: 1px solid var(--gold-border); padding: 12px 0; color: white; width: 100%; font-family: inherit; font-size: 0.9rem; transition: 0.3s; }
+        .input-jacha:focus { outline: none; border-color: var(--gold); }
+
+        /* BOTONES */
+        .btn { padding: 16px 25px; text-transform: uppercase; letter-spacing: 0.25em; font-weight: 700; font-size: 0.65rem; cursor: pointer; transition: 0.3s; display: inline-block; border: none; text-decoration: none; text-align: center; }
+        .btn-gold { background: var(--gold); color: #000; }
+        .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold-border); }
+
+        /* BANNER FINAL  */
+        .booking-banner { background: var(--surface); border-top: 1px solid var(--gold-border); padding: 60px 5vw; margin-top: 80px; }
+        .booking-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 30px; }
+        .dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 10px #4ade80; display: inline-block; margin-right: 10px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 950px) { .preview-container { grid-template-columns: 1fr; } .preview-info { border-left: none; border-top: 1px solid var(--gold-border); } .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <div class="logo">JACHA<span> TOURS</span></div>
+
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="circuito.html">Circuito</a>
+                <a href="experiencia.html">Experiencia</a>
+                <a href="reservas.html">Reservas</a>
+            </div>
+
+            <a href="reservas.html" class="btn btn-primary nav-cta" style="padding: 10px 22px; font-size: 0.65rem;">
+                Reservar <span class="arrow">→</span>
+            </a>
+
+            <button class="hamburger" id="hamburger" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile drawer -->
+    <div class="nav-drawer" id="navDrawer">
+        <a href="index.html">Inicio</a>
+        <a href="circuito.html">Circuito</a>
+        <a href="experiencia.html">Experiencia</a>
+        <a href="reservas.html">Reservas</a>
+        <a href="reservas.html" class="btn btn-primary" style="width: fit-content;">Reservar Ahora</a>
+    </div>
+
+    
+    <section>
+        <div style="text-align: center; margin-bottom: 60px;">
+            <p style="color: var(--gold); letter-spacing: 0.5em; text-transform: uppercase; font-size: 0.7rem;">Paso 01</p>
+            <h2 class="display-serif" style="font-size: 3.5rem; color: var(--text); margin: 10px 0;">Seleccione su Nivel</h2>
+        </div>
+        
+        <div class="niveles-grid">
+            <div class="nivel-card"><span>Esencial</span><h3 class="display-serif">Blue Silver</h3><p class="display-serif price">$250</p><button class="btn btn-outline" onclick="updatePreview('silver')" style="width:100%">Ver Detalles</button></div>
+            <div class="nivel-card"><span>Recomendado</span><h3 class="display-serif">Aurum Gold</h3><p class="display-serif price">$550</p><button class="btn btn-gold" onclick="updatePreview('gold')" style="width:100%">Ver Detalles</button></div>
+            <div class="nivel-card"><span>Exclusivo</span><h3 class="display-serif">Platinum VIP</h3><p class="display-serif price">$1,200</p><button class="btn btn-outline" onclick="updatePreview('platinum')" style="width:100%">Ver Detalles</button></div>
+        </div>
+
+        <div id="dynamicPreview" class="preview-container">
+            <div style="min-height: 400px; background: #000;"><img id="prevImg" src="" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;"></div>
+            <div class="preview-info">
+                <span class="feature-tag" id="prevTag">Lujo Ancestral</span>
+                <h3 class="display-serif" id="prevTitle">Plan</h3>
+                <ul class="nivel-features" id="prevList"></ul>
+                <button class="btn btn-gold" onclick="showForm()" style="width: fit-content; padding: 18px 40px;">Confirmar Interés</button>
+
+                <!-- FORMULARIO DE DATOS -->
+                <div id="formDatos" class="form-reserva">
+                    <h4>Datos de Confirmación</h4>
+                    <form class="form-grid">
+                        <input type="text" class="input-jacha" placeholder="NOMBRE DE RESERVA" required>
+                        <input type="tel" class="input-jacha" placeholder="NÚMERO DE CELULAR" required >
+                        <input type="email" class="input-jacha" placeholder="CORREO ELECTRÓNICO" style="grid-column: span 2;" required>
+                        <button type="submit" class="btn btn-gold" style="grid-column: span 2; margin-top: 20px;">ENVIAR SOLICITUD</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER DE DISPONIBILIDAD  -->
+    <div class="booking-banner">
+        <div class="booking-inner">
+            <div class="booking-meta">
+                <div style="margin-bottom: 10px;"><div class="dot"></div><span style="color: #4ade80; font-size: 0.65rem; letter-spacing: 0.2em; font-weight: 600; text-transform: uppercase;">Próximo tour disponible</span></div>
+                <div class="display-serif" style="font-size: 3.5rem; line-height: 1;">15 Junio, 2026</div>
+                <p style="color: var(--text-muted); font-size: 0.75rem; letter-spacing: 0.1em; margin-top: 10px;">SOLO 4 ESPACIOS DISPONIBLES</p>
+            </div>
+            <a href="#reservas" class="btn btn-gold" style="padding: 18px 45px;">Reservar Ahora →</a>   
+        </div>
+    </div>
+
+    <footer style="padding: 60px 5vw; text-align: center; border-top: 1px solid rgba(212,175,55,0.1);"><div class="logo">JACHA<span> TOURS</span></div><p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 20px;">© 2026 JACHA TOURS — Ancestral Majesty, Futuristic Luxury</p></footer>
+
+    <script>
+        const plans = {
+            silver: { title: "Blue Silver", tag: "Fachadas & Entorno", img: "images/img-reservas/ingenio-ext.jpeg", features: ["Recorrido por fachadas monumentales", "Audioguía técnica Neoandina", "Transporte panorámico"] },
+            gold: { title: "Aurum Gold", tag: "Salones & AR", img: "images/img-reservas/ingenio-int.jpeg", features: ["Acceso a salones exclusivos", "Realidad Aumentada interactiva", "Almuerzo Gourmet tradicional"] },
+            platinum: { title: "Platinum VIP", tag: "Exclusividad Total", img: "images/img-reservas/titanic.jpeg", features: ["Acceso total a Penthouses", "Encuentro privado con dueños", "Sesión fotográfica profesional"] }
+        };
+
+        function updatePreview(key) {
+            const data = plans[key];
+            const container = document.getElementById('dynamicPreview');
+            document.getElementById('formDatos').style.display = 'none'; // Reset form
+            container.style.display = 'grid';
+            document.getElementById('prevImg').src = data.img;
+            document.getElementById('prevTitle').innerText = data.title;
+            document.getElementById('prevTag').innerText = data.tag;
+            document.getElementById('prevList').innerHTML = data.features.map(f => `<li>${f}</li>`).join('');
+            window.scrollTo({ top: container.offsetTop - 120, behavior: 'smooth' });
+        }
+
+        function showForm() {
+            const form = document.getElementById('formDatos');
+            form.style.display = 'block';
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>

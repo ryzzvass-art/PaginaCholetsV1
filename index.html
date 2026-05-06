@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JACHA TOURS • Circuito de Cholets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ─── CSS VARIABLES ─────────────────────────────────────── */
+        :root {
+            --gold:        #D4AF37;
+            --gold-light:  #E8CC6A;
+            --gold-dim:    rgba(212,175,55,0.18);
+            --gold-border: rgba(212,175,55,0.35);
+            --black:       #080709;
+            --deep:        #0f0e12;
+            --surface:     #161419;
+            --surface2:    #1e1c22;
+            --text:        #e8e4dc;
+            --text-muted:  rgba(232,228,220,0.55);
+            --radius:      2px;
+            --transition:  0.35s cubic-bezier(.4,0,.2,1);
+        }
+
+        /* ─── RESET & BASE ──────────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--black);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        img { display: block; width: 100%; object-fit: cover; }
+        a   { color: inherit; text-decoration: none; }
+
+        /* ─── TYPOGRAPHY HELPERS ────────────────────────────────── */
+        .display-serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+        }
+
+        .label {
+            font-size: 0.68rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* ─── BUTTONS ───────────────────────────────────────────── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.06);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .btn:hover::after { opacity: 1; }
+
+        /* Primary — filled gold */
+        .btn-primary {
+            background: var(--gold);
+            color: #0a0900;
+        }
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(212,175,55,0.35);
+        }
+        .btn-primary:active { transform: translateY(0); }
+
+        /* Outline — ghost gold */
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold-border);
+        }
+        .btn-outline:hover {
+            border-color: var(--gold);
+            background: var(--gold-dim);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212,175,55,0.2);
+        }
+
+        /* Arrow decoration */
+        .btn .arrow {
+            font-size: 1rem;
+            transition: transform 0.25s;
+        }
+        .btn:hover .arrow { transform: translateX(5px); }
+
+        /* ─── NAVIGATION ────────────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 0 5vw;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(8,7,9,0.92) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212,175,55,0.08);
+            transition: background 0.4s;
+        }
+
+        .nav-inner {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: var(--gold);
+            white-space: nowrap;
+        }
+        .logo span { font-weight: 300; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .nav-links a {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            transition: color 0.2s;
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: var(--gold);
+            transition: var(--transition);
+            transform-origin: center;
+        }
+        .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+        /* Mobile nav drawer */
+        .nav-drawer {
+            display: none;
+            position: fixed;
+            top: 72px; left: 0; right: 0;
+            background: rgba(8,7,9,0.97);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gold-border);
+            padding: 32px 5vw 40px;
+            flex-direction: column;
+            gap: 28px;
+            z-index: 99;
+            transform: translateY(-20px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .nav-drawer.open {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .nav-drawer a {
+            font-size: 1.1rem;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.1em;
+            color: var(--text);
+            transition: color 0.2s;
+        }
+        .nav-drawer a:hover { color: var(--gold); }
+
+        /* ─── HERO ──────────────────────────────────────────────── */
+        .hero {
+            position: relative;
+            height: 100svh;
+            min-height: 580px;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 5vw 10vh;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .hero-video video,
+        .hero-video img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+
+        /* Cinematic gradient overlay */
+        .hero-video::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to top,    rgba(8,7,9,0.92) 0%,  rgba(8,7,9,0.4) 45%, transparent 75%),
+                linear-gradient(to right,  rgba(8,7,9,0.6) 0%,   transparent 60%),
+                linear-gradient(to bottom, rgba(8,7,9,0.5) 0%,   transparent 30%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .hero-eyebrow .line {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+        .hero-eyebrow span {
+            font-size: 0.68rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Scroll indicator */
+        .scroll-cue {
+            position: absolute;
+            bottom: 32px;
+            right: 5vw;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+        .scroll-cue:hover { color: var(--gold); }
+        .scroll-cue .label { font-size: 0.6rem; letter-spacing: 0.2em; }
+        .scroll-cue .line-scroll {
+            width: 1px;
+            height: 48px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0%,100% { opacity: 0.4; transform: scaleY(1); }
+            50%      { opacity: 1;   transform: scaleY(1.1); }
+        }
+
+        /* ─── SECTIONS SHARED ───────────────────────────────────── */
+        section { padding: clamp(60px, 10vw, 120px) 5vw; }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .section-label .line { width: 32px; height: 1px; background: var(--gold); }
+        .section-label span { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            max-width: 500px;
+            margin-bottom: 56px;
+            line-height: 1.8;
+        }
+
+        /* ─── CATALOG GRID ──────────────────────────────────────── */
+        #catalogo { background: var(--deep); }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .catalog-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--surface);
+            aspect-ratio: 3/4;
+            cursor: pointer;
+        }
+
+        .catalog-card img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(.4,0,.2,1);
+        }
+        .catalog-card:hover img { transform: scale(1.06); }
+
+        .catalog-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(8,7,9,0.92) 0%, rgba(8,7,9,0.15) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            transition: var(--transition);
+        }
+
+        .catalog-card:hover .catalog-card-overlay {
+            background: linear-gradient(to top, rgba(8,7,9,0.97) 0%, rgba(8,7,9,0.5) 60%, rgba(8,7,9,0.1) 100%);
+        }
+
+        .catalog-tag {
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .catalog-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .catalog-meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .catalog-meta span {
+            font-size: 0.66rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .catalog-card-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-height: 0;
+            overflow: hidden;
+            margin-top: 0;
+            transition: max-height 0.4s ease, margin 0.3s ease;
+        }
+        .catalog-card:hover .catalog-card-desc {
+            max-height: 80px;
+            margin-top: 12px;
+        }
+
+        /* ─── IMMERSION LEVELS ──────────────────────────────────── */
+        .niveles { background: var(--surface); }
+
+        .niveles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .nivel-card {
+            background: var(--deep);
+            padding: 40px 32px;
+            border: 1px solid transparent;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nivel-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: var(--gold-border);
+            transition: background 0.3s;
+        }
+
+        .nivel-card.featured {
+            border-color: var(--gold-border);
+            background: var(--surface2);
+        }
+        .nivel-card.featured::before { background: var(--gold); }
+
+        .nivel-card:hover {
+            border-color: var(--gold-border);
+            transform: translateY(-6px);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px var(--gold-border);
+        }
+
+        .nivel-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 28px;
+        }
+
+        .nivel-badge {
+            display: inline-block;
+            font-size: 0.58rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--black);
+            background: var(--gold);
+            padding: 5px 12px;
+            margin-bottom: 16px;
+        }
+
+        .nivel-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+
+        .nivel-price {
+            font-size: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+        .nivel-price sup { font-size: 1rem; vertical-align: super; }
+        .nivel-price .pax {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.1em;
+        }
+
+        .nivel-divider {
+            width: 32px;
+            height: 1px;
+            background: var(--gold-border);
+            margin: 20px 0;
+        }
+
+        .nivel-features {
+            list-style: none;
+            margin-bottom: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .nivel-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .nivel-features li::before {
+            content: '—';
+            color: var(--gold);
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+
+        /* ─── BOOKING BANNER ────────────────────────────────────── */
+        .booking-banner {
+            background: var(--deep);
+            border-top: 1px solid var(--gold-border);
+            border-bottom: 1px solid var(--gold-border);
+        }
+
+        .booking-inner {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .booking-meta { display: flex; flex-direction: column; gap: 8px; }
+
+        .booking-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .booking-badge .dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 8px #4ade80;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+        @keyframes blink {
+            0%,100% { opacity: 1; }
+            50%      { opacity: 0.3; }
+        }
+        .booking-badge span {
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        .booking-date-display {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            font-weight: 300;
+            line-height: 1.1;
+        }
+
+        .booking-slots {
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* ─── FOOTER ────────────────────────────────────────────── */
+        footer {
+            background: var(--black);
+            border-top: 1px solid rgba(212,175,55,0.1);
+            padding: 48px 5vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+        }
+
+        .footer-copy {
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* ─── RESPONSIVE ────────────────────────────────────────── */
+
+        /* Tablet */
+        @media (max-width: 900px) {
+            .catalog-grid  { grid-template-columns: 1fr 1fr; }
+            .niveles-grid  { grid-template-columns: 1fr; gap: 12px; }
+            .nivel-card    { padding: 32px 24px; }
+            .booking-inner { grid-template-columns: 1fr; }
+            .booking-inner .btn { width: 100%; justify-content: center; }
+        }
+
+        /* Mobile */
+        @media (max-width: 640px) {
+            .nav-links, .nav-cta { display: none; }
+            .hamburger { display: flex; }
+            .nav-drawer { display: flex; }
+
+            .catalog-grid { grid-template-columns: 1fr; }
+            .catalog-card { aspect-ratio: 4/3; }
+
+            .hero { padding-bottom: 14vh; }
+            .hero-actions { flex-direction: column; width: 100%; }
+            .hero-actions .btn { width: 100%; justify-content: center; }
+
+            .section-desc { margin-bottom: 36px; }
+
+            footer { flex-direction: column; text-align: center; }
+        }
+
+        /* Very small */
+        @media (max-width: 380px) {
+            nav { padding: 0 4vw; }
+            .logo { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── NAV ─────────────────────────────────────────────────── -->
+    <nav>
+        <div class="nav-inner">
+            <div class="logo">JACHA<span> TOURS</span></div>
+
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="circuito.html">Circuito</a>
+                <a href="experiencia.html">Experiencia</a>
+                <a href="reservas.html">Reservas</a>
+            </div>
+
+            <a href="reservas.html" class="btn btn-primary nav-cta" style="padding: 10px 22px; font-size: 0.65rem;">
+                Reservar <span class="arrow">→</span>
+            </a>
+
+            <button class="hamburger" id="hamburger" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile drawer -->
+    <div class="nav-drawer" id="navDrawer">
+        <a href="index.html">Inicio</a>
+        <a href="circuito.html">Circuito</a>
+        <a href="experiencia.html">Experiencia</a>
+        <a href="reservas.html">Reservas</a>
+        <a href="reservas.html" class="btn btn-primary" style="width: fit-content;">Reservar Ahora</a>
+    </div>
+
+    <!-- ─── HERO ──────────────────────────────────────────────────── -->
+    <section class="hero">
+        <div class="hero-video">
+            <video autoplay muted loop playsinline poster="./images/img-inicio/hero/hero-background.jpeg">
+                <source src="./videos/hero-background.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <div class="line"></div>
+                <span>El Alto, Bolivia</span>
+            </div>
+
+            <h1 class="hero-title">
+                Descubre la<br>
+                <em>Arquitectura</em><br>
+                Andina Moderna
+            </h1>
+
+            <p class="hero-subtitle">El Circuito de Cholets &mdash; Una experiencia única</p>
+
+            <div class="hero-actions">
+                <a href="circuito.html" class="btn btn-primary">
+                    Explorar el Circuito <span class="arrow">→</span>
+                </a>
+                <a href="reservas.html" class="btn btn-outline">
+                    Ver Paquetes
+                </a>
+            </div>
+        </div>
+
+        <div class="scroll-cue" onclick="window.scrollBy({top: window.innerHeight - 80, behavior:'smooth'})">
+            <div class="line-scroll"></div>
+            <span class="label">Scroll</span>
+        </div>
+    </section>
+
+    <!-- ─── CATÁLOGO ──────────────────────────────────────────────── -->
+    <section id="catalogo">
+        <div class="section-label">
+            <div class="line"></div>
+            <span>Arquitectura</span>
+        </div>
+        <h2 class="section-title">Catálogo<br><em class="display-serif" style="color:var(--gold)">Arquitectónico</em></h2>
+        <p class="section-desc">Precisión geométrica y simbolismo ancestral en cada estructura.</p>
+
+        <div class="catalog-grid">
+            <div class="catalog-card">
+                <img src="./images/img-inicio/cholets/cholet-crucero.jpeg" alt="Cholet Crucero" loading="lazy">
+                <div class="catalog-card-overlay">
+                    <div class="catalog-tag">Náutico-Andino</div>
+                    <h3>Cholet Crucero</h3>
+                    <div class="catalog-meta">
+                        <span>7 Niveles</span>
+                        <span>El Alto</span>
+                    </div>
+                    <p class="catalog-card-desc">Símbolo de prosperidad y viaje, fusionando la estética de un navío con la cosmovisión aimara.</p>
+                </div>
+            </div>
+
+            <div class="catalog-card">
+                <img src="./images/img-inicio/cholets/cholet-transformer.jpeg" alt="Cholet Transformer" loading="lazy">
+                <div class="catalog-card-overlay">
+                    <div class="catalog-tag">Freddy Mamani</div>
+                    <h3>Cholet Transformer</h3>
+                    <div class="catalog-meta">
+                        <span>Paneles Robóticos</span>
+                    </div>
+                    <p class="catalog-card-desc">Una oda a la tecnología y el cambio, con fachadas que parecen cobrar vida propia.</p>
+                </div>
+            </div>
+
+            <div class="catalog-card">
+                <img src="./images/img-inicio/cholets/salon-condor.jpeg" alt="Salón Cóndor" loading="lazy">
+                <div class="catalog-card-overlay">
+                    <div class="catalog-tag">Interior</div>
+                    <h3>Salón Cóndor</h3>
+                    <div class="catalog-meta">
+                        <span>500 Personas</span>
+                        <span>Pan de Oro</span>
+                    </div>
+                    <p class="catalog-card-desc">El interior más opulento del circuito, representando la conexión entre el cielo y la tierra.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── NIVELES ───────────────────────────────────────────────── -->
+    <section class="niveles">
+        <div class="section-label">
+            <div class="line"></div>
+            <span>Paquetes</span>
+        </div>
+        <h2 class="section-title">Niveles de<br><em class="display-serif" style="color:var(--gold)">Inmersión</em></h2>
+        <p class="section-desc">Elija la experiencia que refleje su visión del lujo ancestral.</p>
+
+        <div class="niveles-grid">
+            <!-- Blue Silver -->
+            <div class="nivel-card">
+                <img src="./images/img-inicio/niveles/blue-silver.jpeg" alt="Blue Silver" loading="lazy">
+                <div class="nivel-name">Blue Silver</div>
+                <div class="nivel-price"><sup>$</sup>250<span class="pax"> /pax</span></div>
+                <div class="nivel-divider"></div>
+                <ul class="nivel-features">
+                    <li>Tour Panorámico El Alto</li>
+                    <li>Acceso a 3 Fachadas Icónicas</li>
+                </ul>
+                <a href="reservas.html" class="btn btn-outline" style="width:100%; justify-content:center;">Seleccionar</a>
+            </div>
+
+            <!-- Aurum Gold -->
+            <div class="nivel-card featured">
+                <div class="nivel-badge">Recomendado</div>
+                <img src="./images/img-inicio/niveles/aurum-gold.jpeg" alt="Aurum Gold" loading="lazy">
+                <div class="nivel-name">Aurum Gold</div>
+                <div class="nivel-price"><sup>$</sup>550<span class="pax"> /pax</span></div>
+                <div class="nivel-divider"></div>
+                <ul class="nivel-features">
+                    <li>Almuerzo Gourmet en Cholet</li>
+                    <li>Transporte Privado Luxury</li>
+                    <li>Guía Especializado</li>
+                </ul>
+                <a href="reservas.html" class="btn btn-primary" style="width:100%; justify-content:center;">Seleccionar <span class="arrow">→</span></a>
+            </div>
+
+            <!-- Platinum VIP -->
+            <div class="nivel-card">
+                <img src="./images/img-inicio/niveles/platinum-vip.jpeg" alt="Platinum VIP" loading="lazy">
+                <div class="nivel-name">Platinum VIP</div>
+                <div class="nivel-price"><sup>$</sup>1,200<span class="pax"> /pax</span></div>
+                <div class="nivel-divider"></div>
+                <ul class="nivel-features">
+                    <li>Acceso Exclusivo a Penthouses</li>
+                    <li>Sesión Fotográfica Profesional</li>
+                    <li>Cena de Gala Incluida</li>
+                </ul>
+                <a href="reservas.html" class="btn btn-outline" style="width:100%; justify-content:center;">Seleccionar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── BOOKING BANNER ────────────────────────────────────────── -->
+    <section class="booking-banner">
+        <div class="booking-inner">
+            <div class="booking-meta">
+                <div class="booking-badge">
+                    <div class="dot"></div>
+                    <span>Próximo tour disponible</span>
+                </div>
+                <div class="booking-date-display">15 Junio, 2026</div>
+                <div class="booking-slots">Solo 4 espacios disponibles</div>
+            </div>
+
+            <a href="reservas.html" class="btn btn-primary" style="font-size:0.75rem; padding:18px 40px; white-space:nowrap;">
+                Reservar Ahora <span class="arrow">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ────────────────────────────────────────────────── -->
+    <footer>
+        <div class="footer-logo">JACHA TOURS</div>
+        <p class="footer-copy">© 2026 JACHA TOURS &mdash; Ancestral Majesty, Futuristic Luxury</p>
+    </footer>
+
+    <!-- ─── JS ─────────────────────────────────────────────────────── -->
+    <script>
+        // Hamburger toggle
+        const hamburger = document.getElementById('hamburger');
+        const drawer    = document.getElementById('navDrawer');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            drawer.classList.toggle('open');
+        });
+
+        // Close drawer on link click
+        drawer.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                drawer.classList.remove('open');
+            });
+        });
+
+        // Nav scroll effect
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                nav.style.background = 'rgba(8,7,9,0.97)';
+            } else {
+                nav.style.background = 'linear-gradient(to bottom, rgba(8,7,9,0.92) 0%, transparent 100%)';
+            }
+        }, { passive: true });
+    </script>
+
+</body>
+</html>
